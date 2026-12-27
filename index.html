@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Alzu — Alight Motion Premium Activator</title>
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f1a'/%3E%3Cpath d='M32 12 L50 52 H41 L37.5 43 H26.5 L23 52 H14 Z M32 26 L28.6 36 H35.4 Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#07090f;
+    --bg2:#0b1020;
+    --card:rgba(18,24,39,.72);
+    --card-2:rgba(14,19,32,.9);
+    --stroke:rgba(148,163,184,.14);
+    --stroke-2:rgba(148,163,184,.26);
+    --txt:#e8edf7;
+    --muted:#8b98ad;
+    --muted-2:#66738a;
+    --cyan:#22d3ee;
+    --indigo:#818cf8;
+    --violet:#a78bfa;
+    --green:#34d399;
+    --red:#fb7185;
+    --amber:#fbbf24;
+    --grad:linear-gradient(120deg,#22d3ee 0%,#818cf8 55%,#c084fc 100%);
+    --radius:18px;
+    --shadow:0 24px 70px -28px rgba(0,0,0,.9);
+    --ok-bg:rgba(52,211,153,.09);
+    --err-bg:rgba(251,113,133,.09);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--txt);
+    min-height:100vh;min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;position:relative;
+  }
+  /* backdrop */
+  .bg-grid{
+    position:fixed;inset:0;z-index:-3;pointer-events:none;
+    background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(100px);opacity:.32;z-index:-2;pointer-events:none;animation:float 16s ease-in-out infinite alternate}
+  .orb.a{width:520px;height:520px;background:#0ea5e9;top:-220px;left:-140px}
+  .orb.b{width:460px;height:460px;background:#7c3aed;top:10%;right:-200px;animation-delay:-6s}
+  .orb.c{width:380px;height:380px;background:#06b6d4;bottom:-220px;left:30%;animation-delay:-11s;opacity:.2}
+  @keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(30px,40px,0) scale(1.12)}}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+  /* nav */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    background:linear-gradient(180deg,rgba(7,9,15,.92),rgba(7,9,15,.55) 70%,transparent);
+    border-bottom:1px solid transparent;
+  }
+  .nav{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--txt);min-width:0}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(140deg,rgba(34,211,238,.16),rgba(129,140,248,.16));
+    border:1px solid rgba(129,140,248,.34);display:grid;place-items:center;
+    box-shadow:0 0 26px -8px rgba(34,211,238,.6);
+  }
+  .brand-mark svg{width:22px;height:22px;display:block}
+  .brand-name{font-size:1.12rem;font-weight:800;letter-spacing:.5px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand-sub{font-size:.68rem;color:var(--muted-2);letter-spacing:1.6px;text-transform:uppercase;margin-top:1px}
+  .nav-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.72rem;color:var(--muted);letter-spacing:.4px;
+    border:1px solid var(--stroke);background:rgba(255,255,255,.02);
+    padding:7px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* hero */
+  .hero{padding:56px 0 34px;text-align:center;position:relative}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.74rem;letter-spacing:.6px;color:#a5f3fc;
+    border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{
+    margin:0 0 16px;font-size:clamp(2rem,5.6vw,3.35rem);line-height:1.06;
+    font-weight:850;letter-spacing:-1.4px;
+  }
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0 auto;max-width:540px;color:var(--muted);font-size:.98rem;line-height:1.65}
+
+  /* steps indicator */
+  .track{display:flex;align-items:center;justify-content:center;gap:0;margin:34px 0 26px;user-select:none}
+  .track .node{display:flex;align-items:center;gap:10px;padding:0 8px;color:var(--muted-2);font-size:.82rem;font-weight:600;transition:.35s}
+  .track .num{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--stroke-2);font-size:.78rem;font-weight:700;
+    background:rgba(255,255,255,.02);transition:.35s;flex:0 0 auto;
+  }
+  .track .node.on{color:#e0f2fe}
+  .track .node.on .num{
+    border-color:transparent;background:var(--grad);color:#04070d;
+    box-shadow:0 0 24px -6px rgba(34,211,238,.85);
+  }
+  .track .node.done .num{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5);color:var(--green)}
+  .track .line{width:46px;height:1px;background:linear-gradient(90deg,var(--stroke-2),var(--stroke));flex:0 0 auto}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:1fr .92fr;gap:20px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    position:relative;background:var(--card);
+    border:1px solid var(--stroke);border-radius:var(--radius);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(140deg,rgba(34,211,238,.35),transparent 40%,transparent 60%,rgba(167,139,250,.28));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+  }
+  .card-h{display:flex;align-items:center;gap:12px;padding:20px 22px 0}
+  .card-h .step-tag{
+    font-size:.66rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+    padding:5px 9px;border-radius:7px;color:#0a1420;background:var(--grad);flex:0 0 auto;
+  }
+  .card-h h2{margin:0;font-size:1.02rem;font-weight:750;letter-spacing:-.2px}
+  .card-h .hint{font-size:.76rem;color:var(--muted-2);margin-left:auto;white-space:nowrap}
+  .card-b{padding:18px 22px 22px}
+
+  label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:8px;font-weight:600;letter-spacing:.2px}
+  .field{position:relative;margin-bottom:16px}
+  .input{
+    width:100%;padding:13px 15px;font-size:.93rem;color:var(--txt);
+    background:rgba(8,12,20,.85);border:1px solid var(--stroke);border-radius:12px;
+    outline:none;transition:.25s;font-family:inherit;
+  }
+  textarea.input{resize:vertical;min-height:94px;line-height:1.5;word-break:break-all;font-size:.84rem}
+  .input::placeholder{color:#4a566b}
+  .input:focus{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 4px rgba(34,211,238,.09);background:rgba(8,12,20,1)}
+  .input:disabled{opacity:.55;cursor:not-allowed}
+
+  .btn{
+    position:relative;width:100%;padding:14px 18px;border-radius:12px;border:none;cursor:pointer;
+    font-family:inherit;font-size:.93rem;font-weight:750;letter-spacing:.2px;
+    color:#04070d;background:var(--grad);
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    transition:transform .15s,box-shadow .25s,filter .2s;
+    box-shadow:0 12px 34px -14px rgba(34,211,238,.9);
+  }
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .btn:active{transform:translateY(0) scale(.995)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:grayscale(.35)}
+  .btn.ghost{
+    background:rgba(255,255,255,.035);color:var(--txt);
+    border:1px solid var(--stroke-2);box-shadow:none;font-weight:650;
+  }
+  .btn.ghost:hover{background:rgba(255,255,255,.07)}
+  .btn-row{display:grid;grid-template-columns:1fr auto;gap:10px}
+  .btn-row .ghost{width:auto;padding:14px 16px}
+
+  .spinner{
+    width:16px;height:16px;border-radius:50%;border:2px solid rgba(4,7,13,.25);
+    border-top-color:#04070d;animation:spin .7s linear infinite;display:none;flex:0 0 auto;
+  }
+  .btn.loading .spinner{display:block}
+  .btn.loading .btn-txt{opacity:.75}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* alert */
+  .alert{
+    display:none;margin-top:14px;padding:13px 15px;border-radius:12px;
+    font-size:.85rem;line-height:1.55;word-break:break-word;
+    border:1px solid transparent;animation:slide .3s ease;
+  }
+  .alert.show{display:block}
+  .alert.ok{background:var(--ok-bg);border-color:rgba(52,211,153,.32);color:#a7f3d0}
+  .alert.err{background:var(--err-bg);border-color:rgba(251,113,133,.32);color:#fecdd3}
+  .alert strong{display:block;font-weight:750;margin-bottom:3px}
+  @keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+  /* result panel */
+  .result{display:none;margin-top:4px}
+  .result.show{display:block;animation:slide .35s ease}
+  .res-head{
+    display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;
+    background:linear-gradient(120deg,rgba(52,211,153,.12),rgba(34,211,238,.08));
+    border:1px solid rgba(52,211,153,.3);margin-bottom:16px;
+  }
+  .res-head .crown{font-size:1.5rem;line-height:1}
+  .res-head h3{margin:0;font-size:.98rem;font-weight:800;color:#a7f3d0;letter-spacing:-.2px}
+  .res-head p{margin:2px 0 0;font-size:.76rem;color:#7dd3b0}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:.82rem}
+  .kv .k{color:var(--muted-2);white-space:nowrap}
+  .kv .v{color:#dbe6f5;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.79rem}
+  .kv .v.pill-ok{color:var(--green);font-weight:700;font-family:inherit}
+  .token-box{
+    margin-top:14px;padding:12px 14px;border-radius:11px;background:rgba(8,12,20,.9);
+    border:1px solid var(--stroke);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:.72rem;color:#7dd3fc;word-break:break-all;line-height:1.55;max-height:88px;overflow:auto;
+  }
+  .mini-row{display:flex;gap:8px;margin-top:12px}
+  .mini{
+    flex:1;padding:9px;border-radius:9px;border:1px solid var(--stroke-2);
+    background:rgba(255,255,255,.03);color:var(--txt);font-family:inherit;
+    font-size:.76rem;font-weight:650;cursor:pointer;transition:.2s;
+  }
+  .mini:hover{background:rgba(255,255,255,.08)}
+
+  /* log panel */
+  .panel-h{display:flex;align-items:center;gap:10px;padding:18px 20px 0}
+  .panel-h h2{margin:0;font-size:.92rem;font-weight:700;letter-spacing:.2px}
+  .panel-h .live{
+    margin-left:auto;font-size:.66rem;letter-spacing:1px;color:var(--muted-2);
+    display:flex;align-items:center;gap:6px;text-transform:uppercase;
+  }
+  .log{
+    margin:14px 20px 20px;border-radius:13px;background:rgba(5,8,14,.92);
+    border:1px solid var(--stroke);padding:14px;min-height:220px;max-height:400px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.73rem;line-height:1.62;
+    color:#93a4bb;
+  }
+  .log::-webkit-scrollbar,.token-box::-webkit-scrollbar{width:7px}
+  .log::-webkit-scrollbar-thumb,.token-box::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+  .log .ln{white-space:pre-wrap;word-break:break-word;animation:slide .25s ease}
+  .log .t{color:#3f4d63;margin-right:7px}
+  .log .c-req{color:#7dd3fc}
+  .log .c-ok{color:#6ee7b7}
+  .log .c-err{color:#fda4af}
+  .log .c-dim{color:#5b6a80}
+  .log .empty{color:#3f4d63;font-style:italic}
+
+  /* tips */
+  .tips{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:900px){.tips{grid-template-columns:1fr}}
+  .tip{
+    padding:18px;border-radius:15px;border:1px solid var(--stroke);
+    background:rgba(255,255,255,.018);transition:.25s;
+  }
+  .tip:hover{border-color:var(--stroke-2);background:rgba(255,255,255,.035)}
+  .tip .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.24);margin-bottom:12px;font-size:1rem}
+  .tip h4{margin:0 0 6px;font-size:.84rem;font-weight:700}
+  .tip p{margin:0;font-size:.76rem;color:var(--muted);line-height:1.6}
+
+  footer{margin-top:46px;text-align:center;font-size:.74rem;color:var(--muted-2)}
+  footer .sep{margin:0 8px;opacity:.4}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,120%);
+    background:rgba(15,20,32,.96);border:1px solid var(--stroke-2);
+    color:var(--txt);font-size:.82rem;font-weight:600;
+    padding:11px 18px;border-radius:12px;z-index:100;
+    backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+    display:flex;align-items:center;gap:8px;box-shadow:var(--shadow);max-width:90vw;
+  }
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
+          </linearGradient></defs>
+          <path d="M32 10 L51 54 H41.5 L38 45 H26 L22.5 54 H13 Z M32 25.5 L28.4 36.5 H35.6 Z" fill="url(#lg)"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">ALZU</span>
+        <span class="brand-sub" style="display:block">Creative Tools</span>
+      </span>
+    </a>
+    <span class="nav-pill"><span class="dot"></span> API Online</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="badge">✨ Alight Motion Premium Activator</div>
+    <h1>Aktifkan <span>Alight Motion Premium</span><br>dalam 2 langkah</h1>
+    <p>Kirim magic link ke email kamu, lalu verifikasi tautannya — akun langsung aktif jadi Premium.</p>
+  </section>
+
+  <div class="track">
+    <div class="node on" id="node1"><span class="num">1</span><span>Send Magic Link</span></div>
+    <div class="line"></div>
+    <div class="node" id="node2"><span class="num">2</span><span>Verify &amp; Activate</span></div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: forms -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <!-- STAGE 1 -->
+      <section class="card">
+        <div class="card-h">
+          <span class="step-tag">Stage 1</span>
+          <h2>Kirim Magic Link</h2>
+          <span class="hint">ke email kamu</span>
+        </div>
+        <div class="card-b">
+          <div class="field">
+            <label for="email1">Alamat Email</label>
+            <input id="email1" class="input" type="email" inputmode="email" autocomplete="email"
+                   placeholder="nama@gmail.com" spellcheck="false">
+          </div>
+          <button class="btn" id="btnSend">
+            <span class="spinner"></span>
+            <span class="btn-txt">Kirim Magic Link</span>
+          </button>
+          <div class="alert" id="alert1"></div>
+        </div>
+      </section>
+
+      <!-- STAGE 2 -->
+      <section class="card">
+        <div class="card-h">
+          <span class="step-tag">Stage 2</span>
+          <h2>Verifikasi &amp; Aktifkan</h2>
+          <span class="hint">tempel link dari email</span>
+        </div>
+        <div class="card-b">
+          <div class="field">
+            <label for="email2">Alamat Email</label>
+            <input id="email2" class="input" type="email" inputmode="email" autocomplete="email"
+                   placeholder="nama@gmail.com" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="link2">Magic Link</label>
+            <textarea id="link2" class="input" placeholder="https://alight-creative.firebaseapp.com/__/auth/action?mode=signIn&oobCode=..." spellcheck="false"></textarea>
+          </div>
+          <button class="btn" id="btnVerify">
+            <span class="spinner"></span>
+            <span class="btn-txt">Verifikasi &amp; Aktifkan Premium</span>
+          </button>
+          <div class="alert" id="alert2"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT: result + log -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <section class="card">
+        <div class="panel-h">
+          <h2>Hasil Aktivasi</h2>
+        </div>
+
+        <div class="card-b" id="resultEmpty" style="text-align:center;padding:38px 22px">
+          <div style="font-size:2rem;opacity:.35;margin-bottom:10px">🔓</div>
+          <p style="margin:0;font-size:.82rem;color:var(--muted-2);line-height:1.6">
+            Belum ada hasil.<br>Isi email di Stage 1 buat mulai.
+          </p>
+        </div>
+
+        <div class="card-b result" id="resultBox">
+          <div class="res-head">
+            <span class="crown">👑</span>
+            <div>
+              <h3>Premium Aktif</h3>
+              <p id="resPlan">Alight Motion Pro / Member</p>
+            </div>
+          </div>
+          <div class="kv">
+            <span class="k">Email</span><span class="v" id="resEmail">—</span>
+            <span class="k">UID</span><span class="v" id="resUid">—</span>
+            <span class="k">Status</span><span class="v pill-ok" id="resStatus">—</span>
+            <span class="k">Order ID</span><span class="v" id="resOrder">—</span>
+            <span class="k">Berlaku s/d</span><span class="v" id="resUntil">—</span>
+          </div>
+          <div class="token-box" id="resToken">—</div>
+          <div class="mini-row">
+            <button class="mini" id="copyToken">📋 Copy ID Token</button>
+            <button class="mini" id="copyAll">📄 Copy Semua</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="panel-h">
+          <h2>Console</h2>
+          <span class="live"><span class="dot"></span> live</span>
+        </div>
+        <div class="log" id="log"><div class="ln c-dim empty">— menunggu permintaan —</div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tips">
+    <div class="tip">
+      <div class="ico">📧</div>
+      <h4>Mail masuk / spam</h4>
+      <p>Kalau link belum muncul, cek folder Spam atau Promotions — link dari Firebase kadang nyasar ke sana.</p>
+    </div>
+    <div class="tip">
+      <div class="ico">🔗</div>
+      <h4>Copy link lengkap</h4>
+      <p>Copy seluruh URL dari tombol di email, termasuk bagian <code>oobCode=...</code> — jangan dipotong.</p>
+    </div>
+    <div class="tip">
+      <div class="ico">⚡</div>
+      <h4>Proses cepat</h4>
+      <p>Verifikasi langsung diproses server. Kalau sukses, status <code>PREMIUM_ACTIVE</code> dan akun siap dipakai.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Alzu</span><span class="sep">•</span><span>Creative Tools</span><span class="sep">•</span><span>Powered by Satria API</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var API_BASE = "https://satriam.satriadeveloperz.workers.dev/api/satriam";
+  var EP = {
+    send:   API_BASE + "/send-link",
+    verify: API_BASE + "/verify-link"
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var email1 = $("email1"), email2 = $("email2"), link2 = $("link2");
+  var btnSend = $("btnSend"), btnVerify = $("btnVerify");
+  var alert1 = $("alert1"), alert2 = $("alert2");
+  var logEl = $("log"), toastEl = $("toast");
+  var node1 = $("node1"), node2 = $("node2");
+  var resultBox = $("resultBox"), resultEmpty = $("resultEmpty");
+  var hasLog = false;
+
+  /* ---------- helpers ---------- */
+  function nowStr(){
+    var d = new Date();
+    function p(n){ return String(n).padStart(2,"0"); }
+    return p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+  }
+
+  function log(msg, cls){
+    if(!hasLog){ logEl.innerHTML = ""; hasLog = true; }
+    var line = document.createElement("div");
+    line.className = "ln" + (cls ? " " + cls : "");
+    var t = document.createElement("span");
+    t.className = "t";
+    t.textContent = nowStr();
+    line.appendChild(t);
+    line.appendChild(document.createTextNode(msg));
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  function showAlert(el, type, title, msg){
+    el.className = "alert show " + type;
+    el.innerHTML = "";
+    var s = document.createElement("strong");
+    s.textContent = title;
+    el.appendChild(s);
+    el.appendChild(document.createTextNode(msg || ""));
+  }
+
+  function hideAlert(el){ el.className = "alert"; el.innerHTML = ""; }
+
+  function setLoading(btn, on){
+    btn.disabled = on;
+    btn.classList.toggle("loading", on);
+  }
+
+  function pretty(obj){
+    try { return JSON.stringify(obj, null, 2); }
+    catch(e){ return String(obj); }
+  }
+
+  function trim(s){ return (s || "").trim(); }
+
+  function copyText(text, okMsg){
+    if(!text){ toast("Tidak ada yang bisa di-copy"); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg || "Tersalin ✓"); })
+        .catch(function(){ fallbackCopy(text, okMsg); });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(okMsg || "Tersalin ✓"); }
+    catch(e){ toast("Gagal copy"); }
+    document.body.removeChild(ta);
+  }
+
+  function setStep(active){
+    node1.classList.toggle("on", active === 1);
+    node1.classList.toggle("done", active > 1);
+    node2.classList.toggle("on", active === 2);
+  }
+
+  /* ---------- API ---------- */
+  function postJSON(url, payload){
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch(e){ data = null; }
+        return { ok: res.ok, status: res.status, data: data, raw: txt };
+      });
+    });
+  }
+
+  /* ---------- Stage 1 ---------- */
+  btnSend.addEventListener("click", function(){
+    var email = trim(email1.value);
+    hideAlert(alert1);
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showAlert(alert1, "err", "Email belum valid", "Masukkan alamat email yang benar dulu ya.");
+      email1.focus();
+      return;
+    }
+
+    setLoading(btnSend, true);
+    log("POST /send-link  →  " + email, "c-req");
+
+    postJSON(EP.send, { email: email })
+      .then(function(r){
+        log("← HTTP " + r.status + "  " + (r.raw || "").slice(0, 300), r.ok ? "c-ok" : "c-err");
+        if(r.ok && r.data && r.data.success){
+          var m = r.data.message || "Magic link berhasil dikirim. Cek email kamu.";
+          showAlert(alert1, "ok", "Magic link terkirim ✓", m);
+          toast("Magic link terkirim 📧");
+          email2.value = email;
+          setStep(2);
+          link2.focus();
+        } else {
+          var errMsg = (r.data && (r.data.message || r.data.error)) || ("Server membalas HTTP " + r.status);
+          showAlert(alert1, "err", "Gagal kirim magic link", errMsg);
+          toast("Gagal kirim ❌");
+        }
+      })
+      .catch(function(e){
+        log("✗ request error: " + e.message, "c-err");
+        showAlert(alert1, "err", "Koneksi gagal", "Tidak bisa menghubungi server. Cek koneksi internet kamu lalu coba lagi.");
+        toast("Koneksi gagal ❌");
+      })
+      .finally(function(){ setLoading(btnSend, false); });
+  });
+
+  /* ---------- Stage 2 ---------- */
+  btnVerify.addEventListener("click", function(){
+    var email = trim(email2.value);
+    var link  = trim(link2.value);
+    hideAlert(alert2);
+
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showAlert(alert2, "err", "Email belum valid", "Masukkan alamat email yang sama seperti waktu kirim link.");
+      email2.focus();
+      return;
+    }
+    if(!link || link.indexOf("http") !== 0){
+      showAlert(alert2, "err", "Magic link kosong / tidak valid", "Tempel URL lengkap dari email (harus diawali https://).");
+      link2.focus();
+      return;
+    }
+
+    setLoading(btnVerify, true);
+    log("POST /verify-link  →  " + email, "c-req");
+
+    postJSON(EP.verify, { email: email, magicLink: link })
+      .then(function(r){
+        log("← HTTP " + r.status + "  " + (r.raw || "").slice(0, 300), r.ok ? "c-ok" : "c-err");
+        if(r.ok && r.data && r.data.success){
+          var d = r.data;
+          showAlert(alert2, "ok", "Verifikasi berhasil ✓", d.message || "Akun Alight Motion telah aktif menjadi Premium.");
+          toast("Premium aktif 👑");
+          renderResult(d, email);
+          setStep(3);
+        } else {
+          var errMsg = (r.data && (r.data.message || r.data.error)) || ("Server membalas HTTP " + r.status);
+          showAlert(alert2, "err", "Verifikasi gagal", errMsg);
+          toast("Verifikasi gagal ❌");
+        }
+      })
+      .catch(function(e){
+        log("✗ request error: " + e.message, "c-err");
+        showAlert(alert2, "err", "Koneksi gagal", "Tidak bisa menghubungi server. Cek koneksi internet kamu lalu coba lagi.");
+        toast("Koneksi gagal ❌");
+      })
+      .finally(function(){ setLoading(btnVerify, false); });
+  });
+
+  /* ---------- render ---------- */
+  var lastData = null;
+
+  function renderResult(d, fallbackEmail){
+    lastData = d;
+    resultEmpty.style.display = "none";
+    resultBox.classList.add("show");
+
+    $("resEmail").textContent  = d.email || fallbackEmail || "—";
+    $("resUid").textContent    = d.uid || "—";
+    $("resStatus").textContent = d.membershipStatus || (d.premium ? "PREMIUM_ACTIVE" : "—");
+    $("resOrder").textContent  = d.orderId || "—";
+    $("resPlan").textContent   = d.planName || "Alight Motion Pro / Member";
+
+    var until = d.validUntil || "";
+    if(until){
+      var dt = new Date(until);
+      $("resUntil").textContent = isNaN(dt.getTime())
+        ? until
+        : dt.toLocaleString("id-ID", { dateStyle:"medium", timeStyle:"short" });
+    } else {
+      $("resUntil").textContent = "—";
+    }
+
+    $("resToken").textContent = d.idToken || "—";
+  }
+
+  $("copyToken").addEventListener("click", function(){
+    copyText(lastData && lastData.idToken, "ID Token tersalin ✓");
+  });
+
+  $("copyAll").addEventListener("click", function(){
+    copyText(lastData ? pretty(lastData) : "", "Semua data tersalin ✓");
+  });
+
+  /* ---------- autofill email2 from email1 ---------- */
+  email1.addEventListener("input", function(){
+    if(!trim(email2.value)) email2.value = trim(email1.value);
+  });
+
+  /* ---------- prefill saved email ---------- */
+  try {
+    var saved = localStorage.getItem("alzu_email");
+    if(saved){ email1.value = saved; email2.value = saved; }
+  } catch(e){}
+
+  email1.addEventListener("blur", function(){
+    try { localStorage.setItem("alzu_email", trim(email1.value)); } catch(e){}
+  });
+
+  /* enter key on email1 triggers send */
+  email1.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); btnSend.click(); }
+  });
+
+  setStep(1);
+})();
+</script>
+</body>
+</html>
